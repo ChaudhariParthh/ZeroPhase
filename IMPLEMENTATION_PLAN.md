@@ -4,7 +4,7 @@
 > **Brand Philosophy:** Idea → Plan → Build  
 > **Operating Target:** ₹0 controlled beta (free-tier services only; `AI_PROVIDER=mock` default in dev/CI)  
 > **Source of Truth Baseline:** [PRD.md](file:///d:/Parth/CyberParth/GITHUB/ZeroPhase/PRD.md) (Approved v1.3) · [DESIGN.md](file:///d:/Parth/CyberParth/GITHUB/ZeroPhase/DESIGN.md) (Approved v1.2) · [ARCHITECTURE.md](file:///d:/Parth/CyberParth/GITHUB/ZeroPhase/ARCHITECTURE.md) (Approved v1.2) · [DATABASE.md](file:///d:/Parth/CyberParth/GITHUB/ZeroPhase/DATABASE.md) (Approved v1.2) · [API.md](file:///d:/Parth/CyberParth/GITHUB/ZeroPhase/API.md) (Approved v1.0) · [AGENTS.md](file:///d:/Parth/CyberParth/GITHUB/ZeroPhase/AGENTS.md) (Approved v1.0) · [`design-references/landing-page.webp`](file:///d:/Parth/CyberParth/GITHUB/ZeroPhase/design-references/landing-page.webp)  
-> **Planning vs. Implementation Status:** Planning & specification documents are **Approved**. **Actual application implementation: 0 / 73 tasks completed (all tasks `Not Started`).**
+> **Planning vs. Implementation Status:** Planning & specification documents are **Approved**. **Actual application implementation: 5 / 73 tasks completed (`P01` `Completed`).**
 
 ---
 
@@ -21,7 +21,7 @@
 
 | Phase | Name | Dependencies | Tasks | Complexity | Manual Setup | Visual Gate | Status |
 | :--- | :--- | :--- | :---: | :--- | :--- | :--- | :--- |
-| **P01** | Repository & Application Foundation | None | 5 | Low | — | — | `Not Started` |
+| **P01** | Repository & Application Foundation | None | 5 | Low | — | — | `Completed` |
 | **P02** | Design System, UI Primitives & Brand Assets | P01 | 5 | Medium | — | Concept 090 SVG (later) | `Not Started` |
 | **P03** | Public Pages & Authoritative Landing Page | P02 | 4 | Medium | — | `landing-page.webp` (Approved) | `Not Started` |
 | **P04** | Database Schema, Triggers & Neon Integration | P01 | 6 | High | `MS-01` | — | `Not Started` |
@@ -80,11 +80,11 @@ Before implementing major authenticated screens, obtain user sign-off on layout/
 - **Tables / Endpoints:** None / `#1 GET /api/health` (stub liveness).
 - **Manual Setup:** None.
 - **Tasks:**
-  - `P01-T01` (`Not Started`): Initialize Next.js App Router + React + TypeScript (`strict: true`), ESLint, Prettier, `.gitignore` (protecting `.env*`), and `.env.example` (placeholders only) matching `ARCHITECTURE.md` §2.2 directory layout.
-  - `P01-T02` (`Not Started`): Install core foundation dependencies only (`zod`, `server-only`, `pino`, `tailwind`, `@radix-ui/*` placeholder setup delayed to P02) and verify Next.js + TS compatibility.
-  - `P01-T03` (`Not Started`): Create `src/server/env.ts` (Zod boot validation for all approved env vars, rejecting non-`:free` AI models if `AI_PROVIDER=openrouter` and ensuring `OPENROUTER_DYNAMIC_ROUTER_ENABLED=false`) + `src/server/observability/logger.ts` (`pino` redaction).
-  - `P01-T04` (`Not Started`): Create `src/shared/` core constants (6 doc types, dependency DAG, agent presets, status enums, payload caps `100 KB / 300 KB / 50 KB`) and standardized API error/response helper (`X-Request-Id`, `{ data, meta }`, `{ error }`).
-  - `P01-T05` (`Not Started`): Add `src/app/api/health/route.ts` (stub DB check ready for P04), configure Vitest + Playwright config skeletons, and verify `tsc --noEmit`, lint, and `next build`.
+  - `P01-T01` (`Completed`): Initialize Next.js App Router + React + TypeScript (`strict: true`), ESLint, Prettier, `.gitignore` (protecting `.env*`), and `.env.example` (placeholders only) matching `ARCHITECTURE.md` §2.2 directory layout.
+  - `P01-T02` (`Completed`): Install core foundation dependencies only (`zod`, `server-only`, `pino`, `tailwind`, `@radix-ui/*` placeholder setup delayed to P02) and verify Next.js + TS compatibility.
+  - `P01-T03` (`Completed`): Create `src/server/env.ts` (Zod boot validation for all approved env vars, rejecting non-`:free` AI models if `AI_PROVIDER=openrouter` and ensuring `OPENROUTER_DYNAMIC_ROUTER_ENABLED=false`) + `src/server/observability/logger.ts` (`pino` redaction).
+  - `P01-T04` (`Completed`): Create `src/shared/` core constants (6 doc types, dependency DAG, agent presets, status enums, payload caps `100 KB / 300 KB / 50 KB`) and standardized API error/response helper (`X-Request-Id`, `{ data, meta }`, `{ error }`).
+  - `P01-T05` (`Completed`): Add `src/app/api/health/route.ts` (stub DB check ready for P04), configure Vitest + Playwright config skeletons, and verify `tsc --noEmit`, lint, and `next build`.
 - **Expected Files:** `package.json`, `tsconfig.json`, `next.config.*`, `.gitignore`, `.env.example`, `src/server/env.ts`, `src/server/observability/logger.ts`, `src/shared/constants/*`, `src/shared/api/envelope.ts`, `src/app/api/health/route.ts`, `vitest.config.ts`, `playwright.config.ts`.
 - **Verification / Gate:** `tsc --noEmit`, lint, `next build`, and unit tests for env validation & DAG constants pass.
 - **Risks & Recovery:** Dependency version mismatches with latest Next.js/React → pin compatible versions before writing code.
