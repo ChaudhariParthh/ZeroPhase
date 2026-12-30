@@ -1,0 +1,314 @@
+/* ==========================================================================
+ * ZeroPhase Design System Tokens (DESIGN.md v1.2)
+ * Three-layer architecture: Primitive -> Semantic -> Component
+ * Default first-visit theme: Dark Obsidian (#0B0B0E)
+ * Alternate themes: Light Ivory (#F7F5EE) & System (OS preference)
+ * ========================================================================== */
+
+/* --------------------------------------------------------------------------
+ * Layer 1: Primitive Tokens (Brand, Scale, Typography, Radii, Motion)
+ * -------------------------------------------------------------------------- */
+:root {
+  /* Core Brand Palette (DESIGN.md §3.1) */
+  --zp-obsidian: #0b0b0e;
+  --zp-ivory: #f7f5ee;
+  --zp-champagne: #d4b074;
+  --zp-bronze-700: #7a5d2b;
+  --zp-amber-700: #c2410c;
+  --zp-amber-400: #e07a47;
+  --zp-slate-600: #475569;
+
+  /* Supporting Neutrals */
+  --zp-white: #ffffff;
+  --zp-warm-stone: #efece3;
+  --zp-stone-border: #d8d3c5;
+  --zp-neutral-muted-light: #525a66;
+  --zp-neutral-control-light: #767b84;
+
+  --zp-dark-surface: #121216;
+  --zp-dark-elevated: #18181d;
+  --zp-dark-code: #141419;
+  --zp-dark-text-secondary: #a8a69e;
+  --zp-dark-text-muted: #9e9c94;
+  --zp-dark-border-subtle: #2e2e36;
+  --zp-dark-border-control: #666673;
+
+  /* Status Primitives */
+  --zp-success-light: #166534;
+  --zp-success-dark: #6ee7b7;
+  --zp-warning-light: #92400e;
+  --zp-warning-dark: #fbbf24;
+  --zp-danger-light: #b91c1c;
+  --zp-danger-dark: #fca5a5;
+  --zp-danger-fill: #dc2626;
+  --zp-info-light: #1d4ed8;
+  --zp-info-dark: #93c5fd;
+
+  /* Typography Families (self-hosted vars wired in P02-T02) */
+  --font-sans:
+    var(--font-inter, 'Inter'), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    sans-serif;
+  --font-mono:
+    var(--font-jetbrains-mono, 'JetBrains Mono'), ui-monospace, SFMono-Regular, Menlo,
+    Monaco, Consolas, monospace;
+
+  /* Typography Scale (DESIGN.md §4) */
+  --text-display-desktop: 3rem; /* 48px */
+  --text-display-mobile: 2rem; /* 32px */
+  --text-h1-desktop: 2rem; /* 32px */
+  --text-h1-mobile: 1.625rem; /* 26px */
+  --text-h2-desktop: 1.375rem; /* 22px */
+  --text-h2-mobile: 1.25rem; /* 20px */
+  --text-h3-desktop: 1.0625rem; /* 17px */
+  --text-h3-mobile: 1rem; /* 16px */
+  --text-body-desktop: 0.9375rem; /* 15px */
+  --text-body-mobile: 1rem; /* 16px */
+  --text-ui: 0.875rem; /* 14px */
+  --text-label: 0.75rem; /* 12px */
+  --text-micro: 0.6875rem; /* 11px */
+  --text-code-desktop: 0.84375rem; /* 13.5px */
+  --text-code-mobile: 0.8125rem; /* 13px */
+  --text-mono-id: 0.75rem; /* 12px */
+
+  /* Spacing Scale — 4px base / 8px rhythm (DESIGN.md §5.1) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* Breakpoints Reference (DESIGN.md §5.2) */
+  --breakpoint-mobile: 375px;
+  --breakpoint-tablet: 768px;
+  --breakpoint-laptop: 1024px;
+  --breakpoint-desktop: 1440px;
+
+  /* Layout Sizing */
+  --measure-editorial: 72ch;
+  --container-public-max: 1200px;
+  --container-workspace-max: 1600px;
+  --sidebar-width-laptop: 220px;
+  --sidebar-width-desktop: 240px;
+  --scroll-padding-top: 72px;
+  --scroll-padding-doc-top: 112px;
+
+  /* Radii — Restrained Architectural Geometry (DESIGN.md §5.3) */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  /* Icon Sizes (DESIGN.md §5.4) */
+  --icon-sm: 14px;
+  --icon-md: 16px;
+  --icon-lg: 20px;
+
+  /* Motion Tokens (DESIGN.md §11.1) */
+  --duration-instant: 80ms;
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+  --duration-slow: 360ms;
+  --duration-hero: 420ms;
+  --duration-hero-stagger: 90ms;
+  --ease-arch: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Focus Ring Geometry */
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+ * Layer 2: Semantic Tokens — Dark Obsidian Default (DESIGN.md §3.2 & §3.3)
+ * Applied on first visit (no data-theme), data-theme="dark", and system dark.
+ * -------------------------------------------------------------------------- */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg-canvas: var(--zp-obsidian);
+  --bg-surface: var(--zp-dark-surface);
+  --bg-surface-elevated: var(--zp-dark-elevated);
+  --bg-code: var(--zp-dark-code);
+
+  --text-primary: var(--zp-ivory);
+  --text-secondary: var(--zp-dark-text-secondary);
+  --text-muted: var(--zp-dark-text-muted);
+
+  --border-subtle: var(--zp-dark-border-subtle);
+  --border-control: var(--zp-dark-border-control);
+
+  --accent-brand: var(--zp-champagne);
+  --accent-brand-fill: var(--zp-ivory);
+  --accent-brand-fill-text: var(--zp-obsidian);
+  --accent-champagne-badge: var(--zp-champagne);
+  --accent-champagne-badge-text: var(--zp-obsidian);
+
+  --action-urgent: var(--zp-amber-400);
+  --action-urgent-fill: var(--zp-amber-700);
+  --action-urgent-fill-text: var(--zp-white);
+
+  --status-success: var(--zp-success-dark);
+  --status-warning: var(--zp-warning-dark);
+  --status-danger: var(--zp-danger-dark);
+  --status-danger-fill: var(--zp-danger-fill);
+  --status-danger-fill-text: var(--zp-white);
+  --status-info: var(--zp-info-dark);
+
+  --focus-ring: var(--zp-champagne);
+  --shadow-popover: 0 6px 18px rgba(0, 0, 0, 0.45);
+  --scrim-overlay: rgba(0, 0, 0, 0.72);
+}
+
+/* --------------------------------------------------------------------------
+ * Layer 2: Semantic Tokens — Light Ivory Theme (DESIGN.md §3.2)
+ * -------------------------------------------------------------------------- */
+[data-theme='light'] {
+  color-scheme: light;
+
+  --bg-canvas: var(--zp-ivory);
+  --bg-surface: var(--zp-white);
+  --bg-surface-elevated: var(--zp-warm-stone);
+  --bg-code: var(--zp-warm-stone);
+
+  --text-primary: var(--zp-obsidian);
+  --text-secondary: var(--zp-slate-600);
+  --text-muted: var(--zp-neutral-muted-light);
+
+  --border-subtle: var(--zp-stone-border);
+  --border-control: var(--zp-neutral-control-light);
+
+  --accent-brand: var(--zp-bronze-700);
+  --accent-brand-fill: var(--zp-obsidian);
+  --accent-brand-fill-text: var(--zp-ivory);
+  --accent-champagne-badge: var(--zp-champagne);
+  --accent-champagne-badge-text: var(--zp-obsidian);
+
+  --action-urgent: var(--zp-amber-700);
+  --action-urgent-fill: var(--zp-amber-700);
+  --action-urgent-fill-text: var(--zp-white);
+
+  --status-success: var(--zp-success-light);
+  --status-warning: var(--zp-warning-light);
+  --status-danger: var(--zp-danger-light);
+  --status-danger-fill: var(--zp-danger-fill);
+  --status-danger-fill-text: var(--zp-white);
+  --status-info: var(--zp-info-light);
+
+  --focus-ring: var(--zp-obsidian);
+  --shadow-popover: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --scrim-overlay: rgba(11, 11, 14, 0.55);
+}
+
+/* System theme support: follow OS light preference only when explicitly set to "system" */
+@media (prefers-color-scheme: light) {
+  [data-theme='system'] {
+    color-scheme: light;
+
+    --bg-canvas: var(--zp-ivory);
+    --bg-surface: var(--zp-white);
+    --bg-surface-elevated: var(--zp-warm-stone);
+    --bg-code: var(--zp-warm-stone);
+
+    --text-primary: var(--zp-obsidian);
+    --text-secondary: var(--zp-slate-600);
+    --text-muted: var(--zp-neutral-muted-light);
+
+    --border-subtle: var(--zp-stone-border);
+    --border-control: var(--zp-neutral-control-light);
+
+    --accent-brand: var(--zp-bronze-700);
+    --accent-brand-fill: var(--zp-obsidian);
+    --accent-brand-fill-text: var(--zp-ivory);
+    --accent-champagne-badge: var(--zp-champagne);
+    --accent-champagne-badge-text: var(--zp-obsidian);
+
+    --action-urgent: var(--zp-amber-700);
+    --action-urgent-fill: var(--zp-amber-700);
+    --action-urgent-fill-text: var(--zp-white);
+
+    --status-success: var(--zp-success-light);
+    --status-warning: var(--zp-warning-light);
+    --status-danger: var(--zp-danger-light);
+    --status-danger-fill: var(--zp-danger-fill);
+    --status-danger-fill-text: var(--zp-white);
+    --status-info: var(--zp-info-light);
+
+    --focus-ring: var(--zp-obsidian);
+    --shadow-popover: 0 4px 12px rgba(0, 0, 0, 0.1);
+    --scrim-overlay: rgba(11, 11, 14, 0.55);
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * Layer 3: Component Tokens (DESIGN.md §6)
+ * Derived strictly from semantic and primitive tokens.
+ * -------------------------------------------------------------------------- */
+:root {
+  /* Buttons */
+  --btn-height-md: 36px;
+  --btn-height-hero: 40px;
+  --btn-height-touch: 44px;
+  --btn-radius: var(--radius-sm);
+  --btn-primary-bg: var(--accent-brand-fill);
+  --btn-primary-fg: var(--accent-brand-fill-text);
+  --btn-secondary-border: var(--border-control);
+  --btn-hover-bg: var(--bg-surface-elevated);
+  --btn-disabled-opacity: 0.48;
+
+  /* Inputs & Form Controls */
+  --input-height: 38px;
+  --input-height-touch: 44px;
+  --input-bg: var(--bg-surface);
+  --input-border: var(--border-control);
+  --input-radius: var(--radius-sm);
+
+  /* Navigation & Chrome */
+  --topbar-height: 56px;
+  --doc-toolbar-height: 48px;
+  --action-bar-height: 40px;
+  --tab-indicator-height: 2px;
+  --tab-indicator-color: var(--accent-brand);
+
+  /* Code & Prompt Wells */
+  --code-bg: var(--bg-code);
+  --code-border: var(--border-subtle);
+  --code-radius: var(--radius-md);
+
+  /* Overlays, Dialogs & Tooltips */
+  --dialog-max-width: 480px;
+  --dialog-radius: var(--radius-lg);
+  --popover-shadow: var(--shadow-popover);
+  --scrim-bg: var(--scrim-overlay);
+  --tooltip-max-width: 240px;
+}
+
+/* --------------------------------------------------------------------------
+ * Reduced Motion Override (WCAG 2.2 AA / DESIGN.md §11.2)
+ * -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-instant: 0.01ms;
+    --duration-fast: 0.01ms;
+    --duration-base: 0.01ms;
+    --duration-slow: 0.01ms;
+    --duration-hero: 0.01ms;
+    --duration-hero-stagger: 0ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

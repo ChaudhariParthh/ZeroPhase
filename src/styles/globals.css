@@ -1,16 +1,114 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+@import './tokens.css';
 
-:root {
-  color-scheme: dark;
-  background-color: #0b0b0e;
-  color: #f7f5ee;
+/* Tailwind CSS v4 runtime theme mapping (DESIGN.md v1.2) */
+@theme inline {
+  /* Semantic Colors */
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-surface-elevated: var(--bg-surface-elevated);
+  --color-code: var(--bg-code);
+
+  --color-foreground: var(--text-primary);
+  --color-foreground-secondary: var(--text-secondary);
+  --color-foreground-muted: var(--text-muted);
+
+  --color-border-subtle: var(--border-subtle);
+  --color-border-control: var(--border-control);
+
+  --color-brand: var(--accent-brand);
+  --color-brand-fill: var(--accent-brand-fill);
+  --color-brand-fill-foreground: var(--accent-brand-fill-text);
+  --color-champagne-badge: var(--accent-champagne-badge);
+  --color-champagne-badge-foreground: var(--accent-champagne-badge-text);
+
+  --color-urgent: var(--action-urgent);
+  --color-urgent-fill: var(--action-urgent-fill);
+  --color-urgent-fill-foreground: var(--action-urgent-fill-text);
+
+  --color-success: var(--status-success);
+  --color-warning: var(--status-warning);
+  --color-danger: var(--status-danger);
+  --color-danger-fill: var(--status-danger-fill);
+  --color-danger-fill-foreground: var(--status-danger-fill-text);
+  --color-info: var(--status-info);
+  --color-focus-ring: var(--focus-ring);
+
+  /* Primitive Brand References */
+  --color-obsidian: var(--zp-obsidian);
+  --color-ivory: var(--zp-ivory);
+  --color-champagne: var(--zp-champagne);
+  --color-bronze: var(--zp-bronze-700);
+  --color-amber-700: var(--zp-amber-700);
+  --color-amber-400: var(--zp-amber-400);
+  --color-slate-600: var(--zp-slate-600);
+
+  /* Typography */
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  /* Radii (Restrained Architectural Scale) */
+  --radius-none: var(--radius-none);
+  --radius-xs: var(--radius-xs);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+
+  /* Elevation */
+  --shadow-popover: var(--shadow-popover);
+
+  /* Motion */
+  --ease-arch: var(--ease-arch);
+
+  /* Responsive Breakpoints (375px default, 768px md, 1024px lg, 1440px xl) */
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 90rem;
 }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  background-color: #0b0b0e;
-  color: #f7f5ee;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+@layer base {
+  html {
+    scroll-padding-top: var(--scroll-padding-top);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  :focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+  }
 }
 
+@keyframes zp-hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.zp-hero-block {
+  opacity: 0;
+  animation: zp-hero-rise var(--duration-hero) var(--ease-arch) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zp-hero-block {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
